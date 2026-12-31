@@ -6,7 +6,7 @@
 <style>*{box-sizing:border-box}body{margin:0;background:#f7efe3;font:14px system-ui;color:#231f20}[hidden]{display:none!important}
 a{color:inherit}
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#231f20;padding:15px 3%;color:white}
-header strong{font-size:22px;letter-spacing:-1px}header small{color:#fcf9f4;margin-right:auto;display:flex;align-items:center;gap:7px;font-size:13px}
+header strong{font-size:22px;letter-spacing:-1px;margin-right:auto}header small{color:#fcf9f4;margin-right:4px;display:flex;align-items:center;gap:7px;font-size:13px}
 #countdown{color:#b9b0a6;font-size:12px}
 main{display:grid;grid-template-columns:1fr 300px;max-width:1300px;margin:auto}main>aside{order:2}main>article{order:1}
 body.pv main{grid-template-columns:300px 1fr}body.pv main>aside{order:0}
@@ -91,7 +91,7 @@ details>summary{display:none}
 <div class="dlgknap"><button value="cancel" type="submit">Annullér</button><button class="prim" value="save" type="submit" id="saveSettings">Gem</button></div></form></dialog>
 <script>
 {
-const VERSION = '1.1';
+const VERSION = '1.2';
 const DEFAULT_URL = 'https://super-dream-aca8.robert-hendel.workers.dev';
 const SOURCES = [
   ['odin', 'ODIN 112'], ['politi', 'Politi'], ['beredskab', 'Beredskab'], ['anklager', 'Anklager'], ['vd', 'Vejdirektoratet'], ['dsb', 'DSB'], ['lokaltog', 'Lokaltog'], ['storebaelt', 'Sund & Bælt'], ['el', 'Strøm'], ['faerger', 'Færger'], ['dmi', 'DMI'], ['medier', 'Lokale medier'],
