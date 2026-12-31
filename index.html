@@ -1,0 +1,359 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#231f20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Update">
+<title>Update</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<style>*{box-sizing:border-box}body{margin:0;background:#f7efe3;font:14px system-ui;color:#231f20}[hidden]{display:none!important}
+a{color:inherit}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#231f20;padding:15px 3%;color:white}
+header strong{font-size:22px;letter-spacing:-1px}header small{color:#fcf9f4;margin-right:auto;display:flex;align-items:center;gap:7px;font-size:13px}
+#countdown{color:#b9b0a6;font-size:12px}
+main{display:grid;grid-template-columns:300px 1fr;max-width:1300px;margin:auto}
+aside{background:#fcf9f4;padding:20px}article{padding:18px;min-width:0}
+button,input,select{font:inherit;border:1px solid #dcd4c8;border-radius:7px;background:white;color:#231f20;padding:10px}
+button{cursor:pointer;font-weight:600}button:hover{background:#ffe3bf}
+button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}
+header button{color:#231f20;background:#f58b1b;border:0}header button:hover{background:#ffb15c}
+:focus-visible{outline:3px solid #f58b1b;outline-offset:2px}
+label,.lab{display:block;font-weight:600;margin:0 0 15px;font-size:13px}
+input[type=search],select{width:100%;margin-top:5px;font-weight:400;font-size:14px}input::placeholder{color:#756d65}
+input[type=checkbox]{accent-color:#f58b1b;width:16px;height:16px;margin:0}
+label.tg{display:flex;gap:8px;align-items:center;font-weight:500;margin:0 0 10px}
+p{line-height:1.55;font-size:13px;color:#363330}
+hr{border:none;border-top:1px solid #dcd4c8;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.grid button{padding:8px 6px;font-size:13px;text-align:left;display:flex;align-items:center;gap:6px}
+.ico{font-size:15px;line-height:1}
+.dot{width:9px;height:9px;border-radius:50%;background:#8a8178;display:inline-block;flex:none}
+.dot.ok{background:#3fb56b}.dot.err{background:#e2483d}
+@media(prefers-reduced-motion:no-preference){header .dot.ok{animation:puls 2s infinite}}@keyframes puls{50%{opacity:.35}}
+#sources{display:grid;gap:2px;margin-top:5px}
+.srcbtn,#sources span{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:6px;padding:6px 8px;font-weight:500;font-size:13px;text-align:left}
+.srcbtn b{margin-left:auto}.srcbtn:hover{background:#ffe3bf}
+#srcInfo{background:white;border:1px solid #dcd4c8;border-left:4px solid #f58b1b;border-radius:7px;padding:10px 12px;margin-top:8px;font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
+.notice{background:#231f20;color:#fcf9f4;border-radius:7px;padding:10px 12px;margin-bottom:12px}
+.day{font-size:13px;font-weight:700;color:#5f5852;margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid #dcd4c8}
+.day:first-child{margin-top:0}
+.item{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;background:white;border:1px solid #dcd4c8;border-radius:9px;padding:12px 14px;margin-bottom:8px}
+.item.new{border-color:#f58b1b;box-shadow:inset 4px 0 0 #f58b1b}
+.item.out{opacity:.6}
+.time{font-size:20px;font-weight:700;letter-spacing:-.5px;line-height:1.1;white-space:nowrap}
+.time small{display:block;font-size:11px;font-weight:400;color:#5f5852;letter-spacing:0;margin-top:3px}
+.meta{font-size:12px;color:#5f5852;display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center}
+.src{font-weight:700;color:#231f20;display:inline-flex;align-items:center;gap:5px}
+.tagk{background:#f7efe3;border-radius:5px;padding:1px 7px;color:#231f20;font-weight:600}
+.flag{background:#f58b1b;color:#231f20;font-weight:800;font-size:11px;padding:1px 6px;border-radius:5px}
+.item h3{font-size:16px;line-height:1.3;margin:4px 0 2px;letter-spacing:-.2px}
+.item.alvor h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:#e2483d;margin-right:7px;vertical-align:1px}
+.afsl{color:#5f5852}
+.item p{margin:3px 0 0;font-size:14px;color:#363330;white-space:pre-line;overflow-wrap:anywhere}
+.item p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts a,.acts button{font-size:12px;font-weight:600;padding:5px 10px;border:1px solid #dcd4c8;border-radius:7px;background:white;text-decoration:none;color:#231f20}
+.acts a:hover,.acts button:hover{background:#ffe3bf}
+.empty{padding:40px 0;color:#5f5852;text-align:center}
+dialog{border:none;border-radius:12px;width:min(480px,95%);color:inherit;padding:20px}dialog::backdrop{background:#231f2099}
+dialog b{font-size:16px}.hint{font-size:12px;color:#5f5852;margin:-10px 0 15px}
+dialog input[type=url]{width:100%;margin-top:5px;font-weight:400}
+.dlgknap{display:flex;gap:6px;justify-content:flex-end}.dlgknap .prim{background:#231f20;color:white;border-color:#231f20}
+.kilder{font-size:12px;color:#5f5852;line-height:1.6;margin:0}
+#version{text-align:center;margin:0;padding:18px 10px;font-size:12px;color:#5f5852}
+details>summary{display:none}
+@media(min-width:731px){aside{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}}
+@media(max-width:730px){main{display:flex;flex-direction:column}article{padding:10px}aside{padding:12px 14px}
+ header{padding:12px 14px}header button{font-size:12px;padding:8px}
+ details>summary{display:block;font-weight:600;cursor:pointer;padding:10px;background:white;border:1px solid #dcd4c8;border-radius:7px}details[open]>summary{margin-bottom:14px;background:#231f20;color:white;border-color:#231f20}
+ input[type=search],select,input[type=url]{font-size:16px}
+ .item{grid-template-columns:50px minmax(0,1fr);gap:2px 10px;padding:10px 12px}.time{font-size:17px}.time small{font-size:10px;white-space:normal}}</style></head><body>
+<header><strong>◈ Update</strong><small><i class="dot" id="dot"></i><span id="status">Starter …</span><span id="countdown"></span></small><button id="refresh" type="button">Opdatér</button><button id="openSettings" type="button">Indstillinger</button></header>
+<main><aside><details id="filtre" open><summary>Filtre og kilder</summary>
+<label>Søg<input type="search" id="q" placeholder="Fx Ringstedvej eller brand"></label>
+<label class="tg"><input type="checkbox" id="onlyArea" checked> Kun mit område</label>
+<label class="tg" title="Skjuler ODIN-meldinger om eftersyn, prøver og forespørgsler"><input type="checkbox" id="hideRoutine" checked> Skjul rutine</label>
+<hr><div class="lab" role="group" aria-label="Kommuner">Kommuner<div class="grid" id="kChips"></div></div>
+<div class="lab" role="group" aria-label="Kilder">Kilder<div class="grid" id="srcChips"></div></div>
+<hr><div class="lab">Status for kilderne<div id="sources"></div><div id="srcInfo" hidden></div></div>
+<hr><p class="kilder">Kilder: <a href="https://www.odin.dk/112puls/" rel="noopener">ODIN 112-puls, Beredskabsstyrelsen</a> · <a href="https://beredskabupdate.dk/" rel="noopener">Beredskab Update</a> · <a href="https://anklagemyndigheden.dk/nyheder/?type=am_anklager_updates" rel="noopener">Anklager Update</a> ·
+  Politiets meldinger via Ritzau · <a href="https://trafikkort.vejdirektoratet.dk/" rel="noopener">Vejdirektoratet</a> ·
+  <a href="https://www.dsb.dk/trafikinformation/" rel="noopener">DSB</a> ·
+  <a href="https://www.lokaltog.dk/trafikinformation/planlagte-aendringer/" rel="noopener">Lokaltog</a> ·
+  <a href="https://www.dmi.dk/varsler/" rel="noopener">DMI-varsler via MeteoAlarm</a> ·
+  <a href="https://storebaelt.dk/trafik-vejr/" rel="noopener">Sund &amp; Bælt</a> ·
+  <a href="https://msbr.dk/doegnrapport/" rel="noopener">MSBR døgnrapport</a> · <a href="https://aofaerger.slagelse.dk/da/sejlplan/aendringer-i-sejlplan/" rel="noopener">Agersø-Omø-færgerne</a> · strømafbrydelser fra <a href="https://elnet.dk/" rel="noopener">elnetselskabernes fælles platform</a> · lokale medier. ODIN-data må kun bringes med tydelig kildeangivelse og link til odin.dk/112puls.</p></details></aside>
+<article><div id="demoNote" class="notice" hidden>Du ser eksempeldata. Indsæt adressen på din Cloudflare Worker under <b>Indstillinger</b> for at få rigtige meldinger.</div><div id="list"></div></article></main>
+<p id="version"></p>
+<dialog id="settings"><form method="dialog"><p><b>Indstillinger</b></p>
+<label for="workerUrl">Worker-adresse<input type="url" id="workerUrl" placeholder="https://nyhedsvagten.dit-navn.workers.dev"></label>
+<p class="hint">Tom = redaktionens worker.</p>
+<label for="interval">Opdateringsinterval<select id="interval"><option value="30">30 sek.</option><option value="60">1 min.</option><option value="120">2 min.</option><option value="300">5 min.</option></select></label>
+<div class="dlgknap"><button value="cancel" type="submit">Annullér</button><button class="prim" value="save" type="submit" id="saveSettings">Gem</button></div></form></dialog>
+<script>
+{
+const VERSION = '1.0';
+const DEFAULT_URL = 'https://super-dream-aca8.robert-hendel.workers.dev';
+const SOURCES = [
+  ['odin', 'ODIN 112'], ['politi', 'Politi'], ['beredskab', 'Beredskab'], ['anklager', 'Anklager'], ['vd', 'Vejdirektoratet'], ['dsb', 'DSB'], ['lokaltog', 'Lokaltog'], ['storebaelt', 'Sund & Bælt'], ['el', 'Strøm'], ['faerger', 'Færger'], ['dmi', 'DMI'], ['medier', 'Lokale medier'],
+];
+const KOMMUNER = ['Faxe', 'Sorø', 'Næstved', 'Vordingborg', 'Slagelse'];
+const ROUTINE = /\b(ISL-?Forespørgsel|ISL-?Eftersyn|Eftersyn|Prøve|Forespørgsel|Elevator stop)\b/i;
+const SERIOUS = /(kraftigt varsel|ekstremt varsel|bygn\.?brand|brand i (bolig|lejlighed|hus|villa)|fastklemt|FUH|eksplosion|drukning|redning|dræbt|død|alvorligt? (kvæstet|tilskadekomm)|livsfarlig|skud|knivstik|gasudslip|stor brand|spærret|frontalt|væltet)/i;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('usj.' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('usj.' + k, JSON.stringify(v)); } catch (_) {} },
+};
+
+const state = {
+  items: [], sources: [], updated: null,
+  srcOn: store.get('srcOn', Object.fromEntries(SOURCES.map(s => [s[0], true]))),
+  kOn: store.get('kOn', Object.fromEntries(KOMMUNER.map(k => [k, true]))),
+  seen: new Set(store.get('seen', [])),
+  firstLoad: true, nextAt: 0, timer: null,
+  cfg: (c => ({ interval: 60, ...c, url: c.url || DEFAULT_URL }))(store.get('cfg', {})),
+};
+
+const $ = id => document.getElementById(id);
+const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtTime = iso => iso ? new Date(iso).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Copenhagen' }) : '–';
+const dayKey = iso => iso ? new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' }) : 'ukendt';
+function dayLabel(key) {
+  if (key === 'ukendt') return 'Uden tidspunkt';
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+  const y = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+  const d = new Date(key + 'T12:00:00').toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long' });
+  return key === today ? 'I dag · ' + d : key === y ? 'I går · ' + d : d.charAt(0).toUpperCase() + d.slice(1);
+}
+function ago(iso) {
+  if (!iso) return '';
+  const m = Math.round((Date.now() - new Date(iso)) / 6e4);
+  if (m < 1) return 'lige nu'; if (m < 60) return m + ' min siden';
+  const h = Math.round(m / 60); return h < 24 ? h + ' t siden' : '';
+}
+
+/** Samme hændelse fra flere feeds/opdateringer → samme nøgle. */
+function dupKey(i) {
+  const t = String(i.title || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (i.source === 'el') return 'el|' + i.id; // hver afbrydelse for sig (titler kan gå igen)
+  if (i.source === 'odin') return 'odin|' + t + '|' + String(i.time || '').slice(0, 16);
+  if (i.source === 'vd') return 'vd|' + t + '|' + (i.lat != null ? (+i.lat).toFixed(2) + ',' + (+i.lon).toFixed(2) : String(i.text || '').slice(0, 80));
+  return i.source + '|' + t;
+}
+function better(a, b) { // er a bedre end b?
+  return (a.time || '') > (b.time || '') || ((a.time || '') === (b.time || '') && (a.text || '').length > (b.text || '').length);
+}
+function dedupe(items) {
+  const m = new Map();
+  for (const i of items) { const k = dupKey(i), p = m.get(k); if (!p || better(i, p)) m.set(k, i); }
+  return [...m.values()].sort((a, b) => (b.time || '').localeCompare(a.time || ''));
+}
+
+function renderChips() {
+  $('srcChips').innerHTML = SOURCES.map(([k, l]) =>
+    `<button type="button" class="chip" data-src="${k}" aria-pressed="${!!state.srcOn[k]}">${icon(k)}${l}</button>`).join('');
+  $('kChips').innerHTML = KOMMUNER.map(k =>
+    `<button type="button" class="chip k" data-k="${k}" aria-pressed="${!!state.kOn[k]}">${k}</button>`).join('');
+}
+
+function renderSources() {
+  const by = Object.fromEntries(state.sources.map(s => [s.key, s]));
+  $('sources').innerHTML = SOURCES.map(([k, l]) => {
+    const s = by[k];
+    if (!s) return `<span><i class="dot"></i>${l}</span>`;
+    const tip = (s.ok ? '' : 'Fejl: ' + s.errors.join('; ') + ' · ') + `${s.count} meldinger, ${s.local} lokale`;
+    return `<button type="button" class="srcbtn" data-key="${k}" title="${escH(tip)}"><i class="dot ${s.ok ? 'ok' : 'err'}" style="animation:none"></i>${l} <b>${s.local}</b>${s.ok ? '' : ' (fejl – klik)'}</button>`;
+  }).join('');
+}
+
+function visible() {
+  const q = $('q').value.trim().toLowerCase();
+  const only = $('onlyArea').checked, hideR = $('hideRoutine').checked;
+  return state.items.filter(i => {
+    if (!state.srcOn[i.source]) return false;
+    if (only && !i.inArea) return false;
+    if (i.kommune && KOMMUNER.includes(i.kommune) && !state.kOn[i.kommune]) return false;
+    if (hideR && i.source === 'odin' && ROUTINE.test(i.title)) return false;
+    if (q && !(i.title + ' ' + i.text + ' ' + i.place + ' ' + (i.kommune || '')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+// Ekstra links ved visse kilder
+const MSBR_URL = 'https://msbr.dk/doegnrapport/';
+const P4_URL = 'https://www.dr.dk/trafik';
+function isMsbr(i) {
+  if (i.source !== 'odin' || i.msbr) return false; // MSBR-rækker linker allerede til døgnrapporten
+  return /Midt- og Sydsjællands/i.test(i.text || '') || ['Faxe', 'Næstved', 'Vordingborg'].includes(i.kommune) || /ringsted/i.test(i.place || '');
+}
+
+const SBR_URL = 'https://www.beredskabsinfo.dk/112-puls/?search%5Bbrigade%5D%5Bid%5D=4&search%5Bbrigade%5D%5Btext%5D=&search%5Bstation%5D%5Bid%5D=&search%5Bstation%5D%5Btext%5D=&search%5Bmessage%5D%5Bid%5D=&search%5Bmessage%5D%5Btext%5D=&search%5Bfrom+date%5D%5Byear%5D=&search%5Bfrom+date%5D%5Bmonth%5D=&search%5Bfrom+date%5D%5Bday%5D=&search%5Bto+date%5D%5Byear%5D=&search%5Bto+date%5D%5Bmonth%5D=&search%5Bto+date%5D%5Bday%5D=';
+const SBR_SORO_URL = SBR_URL.replace('search%5Bbrigade%5D%5Bid%5D=4&', 'search%5Bbrigade%5D%5Bid%5D=33&');
+function isSoroBR(i) { return i.source === 'odin' && i.kommune === 'Sorø'; }
+// Slagelse Brand & Redning, men ikke stationer i Sorø Kommune
+function isSlagelseBR(i) {
+  if (i.source !== 'odin' || i.kommune === 'Sorø') return false;
+  return i.kommune === 'Slagelse' || /Slagelse Brand/i.test(i.text || '');
+}
+
+// Ikoner foran kilden
+const ICON = { politi: '👮', odin: '🚒', el: '⚡', vd: '🛣️', dsb: '🚂', lokaltog: '🚉', dmi: '🌦️', faerger: '⛴️', beredskab: '🚨', anklager: '⚖️' };
+const icon = s => ICON[s] ? `<span class="ico" aria-hidden="true">${ICON[s]}</span>` : '';
+
+function render() {
+  const list = visible();
+  if (!list.length) {
+    $('list').innerHTML = `<div class="empty">${state.updated ? 'Ingen meldinger med de valgte filtre.' : 'Henter meldinger …'}</div>`;
+    return;
+  }
+  let html = '', lastDay = null;
+  for (const i of list) {
+    const dk = dayKey(i.time);
+    if (dk !== lastDay) { html += `<h2 class="day">${escH(dayLabel(dk))}</h2>`; lastDay = dk; }
+    const isNew = i._new;
+    const serious = SERIOUS.test(i.title + ' ' + i.text);
+    const long = (i.text || '').length > 220;
+    html += `<article class="item${isNew ? ' new' : ''}${serious ? ' alvor' : ''}${i.inArea ? '' : ' out'}" data-id="${escH(i.id)}">
+      <div class="time">${fmtTime(i.time)}<small>${escH(ago(i.time))}</small></div>
+      <div>
+        <div class="meta">
+          ${isNew ? '<span class="flag">NY</span>' : ''}
+          <span class="src ${escH(i.source)}">${icon(i.source)}${escH(i.sourceLabel)}</span>
+          ${i.kommune ? `<span class="tagk">${escH(i.kommune)}</span>` : ''}
+          ${i.place && i.place !== i.kommune ? `<span>${escH(i.place)}</span>` : ''}
+          ${i.inArea ? '' : '<span>uden for området</span>'}
+        </div>
+        <h3>${i.ended ? `<b class="afsl">Afsluttet${i.endedAt ? ' kl. ' + fmtTime(i.endedAt) : ''}:</b> ` : ''}${escH(i.title)}</h3>
+        ${i.text ? `<p class="${long ? 'clamp' : ''}">${escH(i.text)}</p>` : ''}
+        <div class="acts">
+          ${long ? '<button type="button" data-act="more">Vis mere</button>' : ''}
+          <button type="button" data-act="copy">Kopiér notits</button>
+          ${i.url ? `<a href="${escH(i.url)}" target="_blank" rel="noopener">Kilde</a>` : ''}
+          ${i.source === 'vd' ? `<a href="${P4_URL}" target="_blank" rel="noopener">P4 Trafik</a>` : ''}
+          ${isMsbr(i) ? `<a href="${MSBR_URL}" target="_blank" rel="noopener">MSBR døgnrapport</a>` : ''}
+          ${isSlagelseBR(i) ? `<a href="${SBR_URL}" target="_blank" rel="noopener">Slagelse B&amp;R på Beredskabsinfo</a>` : ''}
+          ${isSoroBR(i) ? `<a href="${SBR_SORO_URL}" target="_blank" rel="noopener">Slagelse B&amp;R (Sorø) på Beredskabsinfo</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }
+  $('list').innerHTML = html;
+}
+
+function setStatus(text, ok) {
+  $('status').textContent = text;
+  $('dot').className = 'dot ' + (ok === true ? 'ok' : ok === false ? 'err' : '');
+}
+
+async function load() {
+  setStatus('Henter …');
+  try {
+    let data;
+    if (state.cfg.url) {
+      const res = await fetch(state.cfg.url.replace(/\/+$/, '') + '/api/feed', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      data = await res.json();
+      $('demoNote').hidden = true;
+    } else {
+      data = demoData();
+      $('demoNote').hidden = false;
+    }
+    data.items = dedupe(data.items || []);
+    for (const i of data.items) i._new = !state.firstLoad && !state.seen.has(i.id);
+    // første indlæsning: markér meldinger fra de sidste 15 min som nye, hvis de ikke er set før
+    if (state.firstLoad) for (const i of data.items) if (!state.seen.has(i.id) && i.time && Date.now() - new Date(i.time) < 15 * 6e4) i._new = true;
+    data.items.forEach(i => state.seen.add(i.id));
+    store.set('seen', [...state.seen].slice(-1500));
+    state.items = data.items; state.sources = data.sources || []; state.updated = data.updated;
+    state.firstLoad = false;
+    setStatus('Opdateret ' + fmtTime(data.updated), true);
+  } catch (e) {
+    setStatus('Kunne ikke hente: ' + e.message, false);
+  }
+  renderSources(); render(); schedule();
+}
+
+function schedule() {
+  clearTimeout(state.timer);
+  state.nextAt = Date.now() + state.cfg.interval * 1000;
+  state.timer = setTimeout(load, state.cfg.interval * 1000);
+}
+setInterval(() => {
+  const s = Math.max(0, Math.round((state.nextAt - Date.now()) / 1000));
+  $('countdown').textContent = state.nextAt ? `Næste om ${s} s` : '';
+}, 1000);
+
+// ── kildestatus: klik for detaljer ──
+$('sources').addEventListener('click', e => {
+  const b = e.target.closest('.srcbtn'); if (!b) return;
+  const s = state.sources.find(x => x.key === b.dataset.key); const box = $('srcInfo');
+  if (!s || (!box.hidden && box.dataset.key === s.key)) { box.hidden = true; return; }
+  box.dataset.key = s.key;
+  box.textContent = `${s.label}: ${s.count} meldinger, heraf ${s.local} lokale (hentet på ${s.ms} ms).` +
+    (s.errors && s.errors.length ? '\nFejl:\n• ' + s.errors.join('\n• ') : '\nIngen fejl.');
+  box.hidden = false;
+});
+
+// ── events ──
+$('srcChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-src]'); if (!b) return;
+  state.srcOn[b.dataset.src] = !state.srcOn[b.dataset.src]; store.set('srcOn', state.srcOn); renderChips(); render();
+});
+$('kChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  state.kOn[b.dataset.k] = !state.kOn[b.dataset.k]; store.set('kOn', state.kOn); renderChips(); render();
+});
+['q', 'onlyArea', 'hideRoutine'].forEach(id => $(id).addEventListener('input', () => {
+  if (id !== 'q') store.set(id, $(id).checked); render();
+}));
+$('onlyArea').checked = store.get('onlyArea', true);
+$('hideRoutine').checked = store.get('hideRoutine', true);
+$('refresh').addEventListener('click', load);
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const art = b.closest('.item'); const it = state.items.find(x => x.id === art.dataset.id);
+  if (b.dataset.act === 'more') { art.querySelector('p').classList.toggle('clamp'); b.textContent = b.textContent === 'Vis mere' ? 'Vis mindre' : 'Vis mere'; }
+  if (b.dataset.act === 'copy' && it) {
+    const d = it.time ? new Date(it.time).toLocaleString('da-DK', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Copenhagen' }) : '';
+    const txt = `${d} · ${it.sourceLabel}${it.kommune ? ' · ' + it.kommune : ''}${it.place && it.place !== it.kommune ? ' (' + it.place + ')' : ''}\n${it.ended ? 'AFSLUTTET: ' : ''}${it.title}${it.text ? '\n' + it.text : ''}${it.url ? '\nKilde: ' + it.url : ''}`;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Kopieret ✓'; } catch (_) { b.textContent = 'Kunne ikke kopiere'; }
+    setTimeout(() => { b.textContent = 'Kopiér notits'; }, 1800);
+  }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() > state.nextAt) load(); });
+
+$('openSettings').addEventListener('click', () => {
+  $('workerUrl').value = state.cfg.url; $('interval').value = String(state.cfg.interval);
+  $('settings').showModal();
+});
+$('settings').addEventListener('close', () => {
+  if ($('settings').returnValue !== 'save') return;
+  state.cfg = { url: $('workerUrl').value.trim(), interval: +$('interval').value };
+  store.set('cfg', state.cfg);
+  state.firstLoad = true; load();
+});
+
+// ── eksempeldata (vises kun uden worker) ──
+function demoData() {
+  const t = m => new Date(Date.now() - m * 6e4).toISOString();
+  const items = [
+    { id: 'd1', source: 'odin', sourceLabel: 'ODIN 112-puls', time: t(4), title: 'Bygn.brand-Villa/Rækkehus', text: 'Station: Næstved · Midt- og Sydsjællands Brand & Redning', url: 'https://www.odin.dk/112puls/', place: 'Næstved', kommune: 'Næstved', inArea: true },
+    { id: 'd2', source: 'politi', sourceLabel: 'Politi · Sydsjællands og Lolland-Falsters', time: t(11), title: 'Færdselsuheld på Ringstedvej ved Haslev', text: 'Politiet er til stede ved et færdselsuheld mellem to personbiler. Vejen er spærret i begge retninger, og trafikken omdirigeres.', url: 'https://politi.dk', place: 'Haslev', kommune: 'Faxe', inArea: true },
+    { id: 'd3', source: 'vd', sourceLabel: 'Vejdirektoratet', time: t(23), title: 'E20 Vestmotorvejen', text: 'Uheld mellem 37 Sorø og 38 Slagelse i retning mod Odense. Ét spor spærret.', url: 'https://trafikkort.vejdirektoratet.dk/', place: 'Sorø (3 km)', kommune: 'Sorø', inArea: true },
+    { id: 'd5', source: 'odin', sourceLabel: 'ODIN 112-puls', time: t(52), title: 'ISL-Forespørgsel', text: 'Station: Korsør · Slagelse Brand & Redning', url: 'https://www.odin.dk/112puls/', place: 'Korsør', kommune: 'Slagelse', inArea: true },
+    { id: 'd6', source: 'medier', sourceLabel: 'TV2 Øst', time: t(70), title: 'Container i brand ved skole i Vordingborg', text: 'Brandvæsenet rykkede ud til en containerbrand. Ingen personer kom til skade.', url: 'https://www.tvoest.dk', place: 'Vordingborg', kommune: 'Vordingborg', inArea: true },
+    { id: 'd7', source: 'politi', sourceLabel: 'Politi · Sydsjællands og Lolland-Falsters', time: t(95), title: 'Efterlysning: 80-årig savnet i Nykøbing F', text: 'Politiet efterlyser en 80-årig mand.', url: 'https://politi.dk', place: 'Nykøbing F', kommune: null, inArea: false },
+    { id: 'd8', source: 'vd', sourceLabel: 'Vejdirektoratet', time: t(60 * 26), title: 'Rute 59 Vordingborg', text: 'Vejarbejde, nedsat hastighed 50 km/t.', url: 'https://trafikkort.vejdirektoratet.dk/', place: 'Vordingborg', kommune: 'Vordingborg', inArea: true },
+  ];
+  return {
+    updated: new Date().toISOString(), items,
+    sources: SOURCES.map(([k, l]) => ({ key: k, label: l, count: items.filter(i => i.source === k).length, local: items.filter(i => i.source === k && i.inArea).length, ok: true, errors: [] })),
+  };
+}
+
+$('version').textContent = 'Udviklet af RH - version ' + VERSION;
+renderChips();
+load();
+}
+</script>
+<script>/* Filtre foldes sammen på telefoner, så meldingerne kommer først */
+(function(){var d=document.getElementById('filtre'),m=matchMedia('(max-width:730px)');function s(){d.open=!m.matches}s();m.addEventListener('change',s)})();</script>
+</body></html>
