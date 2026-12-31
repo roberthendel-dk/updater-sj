@@ -61,14 +61,14 @@ dialog input[type=url]{width:100%;margin-top:5px;font-weight:400}
 #version{text-align:center;margin:0;padding:18px 10px;font-size:12px;color:#5f5852}
 details>summary{display:none}
 @media(min-width:731px){aside{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}}
-@media(max-width:730px){main{display:flex;flex-direction:column}article{padding:10px}aside{padding:12px 14px}
+@media(max-width:730px){main{display:flex;flex-direction:column}main>aside{order:0;border-bottom:1px solid #dcd4c8}.sog{margin-bottom:10px}article{padding:10px}aside{padding:12px 14px}
  header{padding:12px 14px}header button{font-size:12px;padding:8px}
  details>summary{display:block;font-weight:600;cursor:pointer;padding:10px;background:white;border:1px solid #dcd4c8;border-radius:7px}details[open]>summary{margin-bottom:14px;background:#231f20;color:white;border-color:#231f20}
  input[type=search],select,input[type=url]{font-size:16px}
  .item{grid-template-columns:50px minmax(0,1fr);gap:2px 10px;padding:10px 12px}.time{font-size:17px}.time small{font-size:10px;white-space:normal}}</style></head><body>
 <header><strong>◈ Update</strong><small><i class="dot" id="dot"></i><span id="status">Starter …</span><span id="countdown"></span></small><button id="refresh" type="button">Opdatér</button><button id="openSettings" type="button">Indstillinger</button></header>
-<main><aside><details id="filtre" open><summary>Filtre og kilder</summary>
-<label>Søg<input type="search" id="q" placeholder="Fx Ringstedvej eller brand"></label>
+<main><aside><label class="sog">Søg<input type="search" id="q" placeholder="Fx Ringstedvej eller brand"></label>
+<details id="filtre" open><summary>Filtre og kilder</summary>
 <label class="tg"><input type="checkbox" id="onlyArea" checked> Kun mit område</label>
 <label class="tg" title="Skjuler ODIN-meldinger om eftersyn, prøver og forespørgsler"><input type="checkbox" id="hideRoutine" checked> Skjul rutine</label>
 <hr><div class="lab" role="group" aria-label="Kommuner">Kommuner<div class="grid" id="kChips"></div></div>
@@ -91,7 +91,7 @@ details>summary{display:none}
 <div class="dlgknap"><button value="cancel" type="submit">Annullér</button><button class="prim" value="save" type="submit" id="saveSettings">Gem</button></div></form></dialog>
 <script>
 {
-const VERSION = '1.2';
+const VERSION = '1.3';
 const DEFAULT_URL = 'https://super-dream-aca8.robert-hendel.workers.dev';
 const SOURCES = [
   ['odin', 'ODIN 112'], ['politi', 'Politi'], ['beredskab', 'Beredskab'], ['anklager', 'Anklager'], ['vd', 'Vejdirektoratet'], ['dsb', 'DSB'], ['lokaltog', 'Lokaltog'], ['storebaelt', 'Sund & Bælt'], ['el', 'Strøm'], ['faerger', 'Færger'], ['dmi', 'DMI'], ['medier', 'Lokale medier'],
