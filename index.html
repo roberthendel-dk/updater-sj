@@ -8,7 +8,8 @@ a{color:inherit}
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#231f20;padding:15px 3%;color:white}
 header strong{font-size:22px;letter-spacing:-1px}header small{color:#fcf9f4;margin-right:auto;display:flex;align-items:center;gap:7px;font-size:13px}
 #countdown{color:#b9b0a6;font-size:12px}
-main{display:grid;grid-template-columns:300px 1fr;max-width:1300px;margin:auto}
+main{display:grid;grid-template-columns:1fr 300px;max-width:1300px;margin:auto}main>aside{order:2}main>article{order:1}
+body.pv main{grid-template-columns:300px 1fr}body.pv main>aside{order:0}
 aside{background:#fcf9f4;padding:20px}article{padding:18px;min-width:0}
 button,input,select{font:inherit;border:1px solid #dcd4c8;border-radius:7px;background:white;color:#231f20;padding:10px}
 button{cursor:pointer;font-weight:600}button:hover{background:#ffe3bf}
@@ -85,11 +86,12 @@ details>summary{display:none}
 <dialog id="settings"><form method="dialog"><p><b>Indstillinger</b></p>
 <label for="workerUrl">Worker-adresse<input type="url" id="workerUrl" placeholder="https://nyhedsvagten.dit-navn.workers.dev"></label>
 <p class="hint">Tom = redaktionens worker.</p>
+<label for="panel">Filterpanel på computer<select id="panel"><option value="h">Til højre for meldingerne</option><option value="v">Til venstre for meldingerne</option></select></label>
 <label for="interval">Opdateringsinterval<select id="interval"><option value="30">30 sek.</option><option value="60">1 min.</option><option value="120">2 min.</option><option value="300">5 min.</option></select></label>
 <div class="dlgknap"><button value="cancel" type="submit">Annullér</button><button class="prim" value="save" type="submit" id="saveSettings">Gem</button></div></form></dialog>
 <script>
 {
-const VERSION = '1.0';
+const VERSION = '1.1';
 const DEFAULT_URL = 'https://super-dream-aca8.robert-hendel.workers.dev';
 const SOURCES = [
   ['odin', 'ODIN 112'], ['politi', 'Politi'], ['beredskab', 'Beredskab'], ['anklager', 'Anklager'], ['vd', 'Vejdirektoratet'], ['dsb', 'DSB'], ['lokaltog', 'Lokaltog'], ['storebaelt', 'Sund & Bælt'], ['el', 'Strøm'], ['faerger', 'Færger'], ['dmi', 'DMI'], ['medier', 'Lokale medier'],
@@ -321,11 +323,12 @@ $('list').addEventListener('click', async e => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() > state.nextAt) load(); });
 
 $('openSettings').addEventListener('click', () => {
-  $('workerUrl').value = state.cfg.url; $('interval').value = String(state.cfg.interval);
+  $('workerUrl').value = state.cfg.url; $('panel').value = store.get('panel', 'h'); $('interval').value = String(state.cfg.interval);
   $('settings').showModal();
 });
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue !== 'save') return;
+  store.set('panel', $('panel').value); applyPanel();
   state.cfg = { url: $('workerUrl').value.trim(), interval: +$('interval').value };
   store.set('cfg', state.cfg);
   state.firstLoad = true; load();
@@ -349,6 +352,8 @@ function demoData() {
   };
 }
 
+function applyPanel() { document.body.classList.toggle('pv', store.get('panel', 'h') === 'v'); }
+applyPanel();
 $('version').textContent = 'Udviklet af RH - version ' + VERSION;
 renderChips();
 load();
